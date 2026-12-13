@@ -30,3 +30,36 @@ while room == 1 and attempts > 0:
     if attempts ==0:
         print("\nSYSTEM LOCKDOWN. GAME OVER!")
 
+if room == 2 and attempts > 0:
+    has_flashlight = False
+    print('\n---ROOM 2: THE SMART KITCHEN---')
+    print("The lights are dead and the smart fridge is humming loudly...")
+
+    while room == 2 and attempts > 0:
+        print('you can see the: [drawer] [fridge] [note] [panel]')
+        choice = input("what do you check? >").lower().strip()
+
+        if choice == 'drawer':
+            if not has_flashlight:
+                print("grab a pocket flashlight from the drawer...")
+                has_flashlight==True
+            else:
+                print("just spare batteries and a tangled charging cable...")
+        elif choice == 'fridge':
+            if not has_flashlight:
+                print("Too dark inside fridge to read label clearly")
+            else:
+                print("Shining your light inside: the milk carton has a sticker 'FIRST 2 = 72'.")
+        elif choice == 'note':
+            print("A magnet on a fridge says:'Last 2 digits = days in a week + 3'...")
+        elif choice == 'panel':
+            code = input("Enter 4 digit override code: ").strip().lower()
+            if code == "7210":
+                print("THE SMART LOCK CLICKS GREEN. you step into room 3.")
+                room = 3
+            else:
+                attempts -= 1
+                print(f"ALARM BLIP wrong code. attempts left {attempts}")
+        else:
+            print("nothing happens. try one of our bracketed words.")
+
