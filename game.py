@@ -17,8 +17,8 @@ while room == 1 and attempts > 0:
     elif choice =="poster":
         print("A crooked Avengers Doomsday poster. Written in marker: '...and ends in 914.'")
     elif choice == "door":
-        print== input("enter 4-digit pin: ").strip()
-        if pin == 3914:
+        pin = input("Enter 4-digit PIN: ").strip()
+        if pin == "3914":
             print("CLICK! The heavy door swings open into room 2...")
             room = 2
         else:
